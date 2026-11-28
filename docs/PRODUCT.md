@@ -1,5 +1,9 @@
 # GiftU MVP — spec hiện hành
 
+## Thử nghiệm GuBot 3D CP01 · chờ owner UAT
+
+Ngày 28/11/2026, chủ dự án cấp phạm vi CP01 theo [technical handoff](../assets/mockups/gubot/cp01/GUBOT_TECHNICAL_HANDOFF.md) và [board được duyệt](../assets/mockups/gubot/cp01/GuBot-approved-reference.png). Trên nhánh thử nghiệm riêng, dựng asset 3D thật với tạo hình kem clay, cone waffle, chóp cong và melt lệch phải vĩnh viễn, tách mắt/miệng/anchor để chuẩn bị animation. Reference approval chưa phải approval cho mesh. [Package/validation](../assets/mockups/gubot/cp01/README.md) đang chờ UAT, dừng ở CP01; CP02–04 và rollout cần owner duyệt. Quyết định này không thay mascot 2.5D/behavior production và không đưa model vào Matrix hoặc game hiện tại.
+
 ## Hướng sản phẩm
 
 - **1A** — người tặng đã có quà, tạo hunt và gửi link riêng cho người nhận. Bản đầu có một manh mối, một đáp án chữ và một lời nhắn bật mí. Các chặng bổ sung, media và mood riêng thuộc phạm vi sau.

@@ -1,5 +1,15 @@
 # Bàn giao hiện tại
 
+## GuBot 3D CP01 · thử nghiệm chờ owner UAT · 28/11/2026
+
+- Nhánh `experiment/gubot-cp01`, base main đã đồng bộ `a9456a0`; [issue #7](https://github.com/batman-begun/GiftU/issues/7). GitHub account kiểm tra: `batman-begun`. Local main ban đầu chậm 18 commit, đã fast-forward trước khi đọc handoff và làm việc. Các file QA untracked của workspace được giữ nguyên, không đưa vào commit.
+- [Package CP01](../assets/mockups/gubot/cp01/README.md): `GuBot.glb` 463,368 byte, source Python có dependency pin, preview orbit/zoom/reset + front/3⁄4/side/back + neutral/showcase + studio/GiftU, screenshot mesh thật và [validation report](../assets/mockups/gubot/cp01/REPORT.md). Commit chứa mục này là checkpoint source; SHA cuối được ghi trong PR và báo cáo bàn giao GitHub.
+- Mesh scoop là một solid implicit kín/manifold với melt lệch phải vĩnh viễn, chóp cong và face anchor riêng. Pose showcase dùng thư viện face riêng; scene GLB mặc định mở neutral. Chưa có morph/animation engine hay attachment theo deformation; CP02–04 chưa thực hiện.
+- Kiểm thực tế: `npm test` pass 6/6 trước/sau; `node assets/mockups/gubot/cp01/validate.mjs` pass, glTF validator 0 errors/0 warnings, vertices/normals/indices/bounds/materials hợp lệ; topology kín/manifold, không triangle suy biến, normals cùng winding. Chromium render thật đủ bốn góc, neutral, studio và mobile viewport; orbit/zoom/reset pass, không JS error hoặc resource thiếu/CDN.
+- Mở preview: `python3 -m http.server 4174 --bind 127.0.0.1 --directory assets/mockups/gubot/cp01`, rồi `http://127.0.0.1:4174/demo.html`. `python3 assets/mockups/gubot/cp01/make_standalone.py` tạo HTML offline một file. Build/capture đầy đủ trong README của package; dependency chỉ nằm dưới CP01. Test hiệu năng hiện là desktop SwiftShader, chưa phải Android; dữ liệu đo trong `browser-validation.json`.
+- **Việc đầu tiên tiếp theo:** chủ dự án UAT so board đã duyệt với mesh/render, ghi cần sửa CP01 hoặc duyệt. Hem còn gồ hơn board, waffle mảnh hơn; chi tiết khác và giới hạn có trong report. Không tự coi thẩm mỹ đã pass.
+- **Live vẫn GiftU v0.5.0 / Sites version 9**, mascot atlas production và luồng game không sửa. Không merge/deploy, không bắt đầu CP02–04 khi chưa có owner approval. Spec CP01 mới chỉ áp dụng cho nhánh thử nghiệm; không thay quyết định production 2.5D hiện hành.
+
 ## Report v0 và Hunt 1A · GiftU v0.5.0 · Sites version 9
 
 **23/11/2026** · [Live Testbed](https://giftu.batmanbegun.chatgpt.site/) · [PR #6](https://github.com/batman-begun/GiftU/pull/6)
