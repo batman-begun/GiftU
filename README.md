@@ -4,6 +4,8 @@ GiftU giúp người tặng chọn quà và trao quà qua một cuộc săn kho 
 
 **[Mở GiftU Live Testbed](https://giftu.batmanbegun.chatgpt.site/)** · [Bản live và việc tiếp theo](docs/HANDOFF.md) · [PR #1 — Spike A v0.4.0](https://github.com/batman-begun/GiftU/pull/1)
 
+Thử nghiệm đang chờ UAT: [GuBot 3D CP01](assets/mockups/gubot/cp01/README.md) — GLB, source tái tạo, preview offline và ảnh mesh thật; chưa thay mascot live.
+
 ## Chạy từ repo root
 
 Cần Node.js 24+. Repo dùng thư viện có sẵn trong Node.js.

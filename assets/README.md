@@ -8,6 +8,7 @@
 
 ## Index
 
+- [GuBot 3D CP01](mockups/gubot/cp01/README.md) — thử nghiệm độc lập trên `experiment/gubot-cp01`: GLB, source, preview offline, ảnh mesh thật và validation; chờ owner UAT, chưa publish.
 - [GuBot](mockups/gubot/) — baseline tạo hình kem tan và nét cười bằng số.
 - [Atlas GuBot clay v1](../sites/web/gubot-clay-v1.webp) — bản thử runtime từ hình clay gốc dựng bằng Blender. Atlas 4 × 3 ô, đọc theo hàng: bóng, thân, chóp, giọt, 3 dáng mắt và 5 dáng miệng.
 - [Vật phẩm clay 2.5D](../sites/web/clay-gifts.svg) — năm SVG tự vẽ cho Spike A, ứng viên chờ duyệt trên máy thật.

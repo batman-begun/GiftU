@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+standalone-preview.html
+inline-preview.html
+GiftU-GuBot-CP01-UAT.zip
+SHA256SUMS.txt

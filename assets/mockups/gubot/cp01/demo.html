@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>GuBot CP01 3D Review</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #10141c; color: #f6f0eb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 52% 40%, #252a3c 0%, #161a25 42%, #10141c 78%); }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 18px 24px; border-bottom: 1px solid #363a48; }
+    .brand { display: flex; align-items: baseline; gap: 12px; }
+    h1 { margin: 0; font-size: 17px; font-weight: 650; letter-spacing: 0; }
+    .meta { color: #a7a8b2; font-size: 12px; }
+    main { width: min(100%, 1160px); margin: 0 auto; padding: 18px 20px 24px; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .group { display: flex; gap: 3px; padding: 3px; border: 1px solid #393d4b; border-radius: 6px; background: #1a1e29; }
+    button { border: 0; border-radius: 4px; padding: 8px 11px; color: #d6d4d5; background: transparent; font: inherit; font-size: 12px; cursor: pointer; }
+    button:hover { background: #303443; color: #fff; }
+    button[aria-pressed="true"] { color: #191b22; background: #f0cbd0; }
+    button.icon { width: 36px; height: 34px; padding: 0; font-size: 17px; }
+    .spacer { flex: 1 1 auto; }
+    .stage { height: min(70vh, 720px); min-height: 420px; overflow: hidden; position: relative; border: 1px solid #353a4a; border-radius: 8px; background: radial-gradient(ellipse at 50% 70%, #2b2a3a, #171a25 55%, #131720); }
+    canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+    .hint { position: absolute; inset: auto 14px 12px; display: flex; justify-content: space-between; gap: 12px; color: #9d9fab; font-size: 11px; pointer-events: none; }
+    .status { position: absolute; top: 12px; left: 14px; padding: 5px 8px; border: 1px solid #42495c; border-radius: 4px; color: #c8cad4; background: #111722b8; font-size: 11px; pointer-events: none; }
+    .status.error { color: #ff9b9b; }
+    .readout { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin-top: 12px; border: 1px solid #353a48; border-radius: 6px; overflow: hidden; background: #353a48; }
+    .readout div { min-height: 62px; padding: 11px 13px; background: #191d27; }
+    .readout span { display: block; color: #9295a2; font-size: 10px; text-transform: uppercase; }
+    .readout strong { display: block; margin-top: 4px; font-size: 13px; font-weight: 570; }
+    @media (max-width: 620px) {
+      header { padding: 15px 16px; align-items: flex-start; flex-direction: column; gap: 4px; }
+      main { padding: 13px 12px 16px; }
+      .stage { height: 66vh; min-height: 390px; }
+      .toolbar { gap: 6px; }
+      .group { gap: 1px; }
+      button { padding: 8px 9px; }
+      .readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><h1>GuBot · CP01</h1><span class="meta">3D appearance review</span></div>
+    <div class="meta" id="asset-status">Loading GuBot.glb…</div>
+  </header>
+  <main>
+    <nav class="toolbar" aria-label="Model controls">
+      <div class="group" aria-label="Camera view">
+        <button data-view="front" aria-pressed="false">Front</button>
+        <button data-view="threequarter" aria-pressed="true">3/4</button>
+        <button data-view="side" aria-pressed="false">Side</button>
+        <button data-view="back" aria-pressed="false">Back</button>
+      </div>
+      <div class="group" aria-label="Expression">
+        <button data-face="FaceNeutral" aria-pressed="false">Neutral</button>
+        <button data-face="FaceShowcase" aria-pressed="true">Showcase wink</button>
+      </div>
+      <div class="group" aria-label="Lighting context"><button data-context="giftu" aria-pressed="true">GiftU</button><button data-context="studio" aria-pressed="false">Studio</button></div>
+      <span class="spacer"></span>
+      <div class="group">
+        <button class="icon" id="reset" aria-label="Reset view" title="Reset view">↺</button>
+        <button class="icon" id="zoom-in" aria-label="Zoom in" title="Zoom in">＋</button>
+        <button class="icon" id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+      </div>
+    </nav>
+    <section class="stage" aria-label="Interactive 3D GuBot model">
+      <div class="status" id="render-status">Initializing WebGL…</div>
+      <canvas id="viewer"></canvas>
+      <div class="hint"><span>Drag to orbit · scroll to zoom</span><span>Y up · +Z front · +X viewer-right</span></div>
+    </section>
+    <section class="readout" aria-label="Asset summary">
+      <div><span>Checkpoint</span><strong>CP01 · UAT review</strong></div>
+      <div><span>Model height</span><strong>1.00 unit · tip at origin</strong></div>
+      <div><span>Melt identity</span><strong>Permanent · asymmetric</strong></div>
+      <div><span>Scene dressing</span><strong>Preview-only · separate</strong></div>
+    </section>
+  </main>
+  <script type="module">
+    import * as THREE from './vendor/three.module.js';
+    import { GLTFLoader } from './vendor/GLTFLoader.js';
+    import { OrbitControls } from './vendor/OrbitControls.js';
+    import { RoomEnvironment } from './vendor/RoomEnvironment.js';
+
+    const canvas = document.querySelector('#viewer');
+    const stage = document.querySelector('.stage');
+    const status = document.querySelector('#render-status');
+    const assetStatus = document.querySelector('#asset-status');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 0.96;
+
+    const scene = new THREE.Scene();
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const room = new RoomEnvironment();
+    const environment = pmrem.fromScene(room, 0.04);
+    scene.environment = environment.texture;
+    scene.environmentIntensity = 0.75;
+    room.dispose();
+    pmrem.dispose();
+    const camera = new THREE.PerspectiveCamera(32, 1, 0.01, 30);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.075;
+    controls.minDistance = 0.85;
+    controls.maxDistance = 3.8;
+    controls.target.set(0, 0.54, 0);
+    const hemisphere = new THREE.HemisphereLight(0xffe7df, 0x242238, 0.75);
+    scene.add(hemisphere);
+    const key = new THREE.DirectionalLight(0xffe3ce, 2.1);
+    key.position.set(-2.2, 3.6, 4.0);
+    scene.add(key);
+    const fill = new THREE.DirectionalLight(0x91d9ff, 1.2);
+    fill.position.set(2.8, 1.9, -2.2);
+    scene.add(fill);
+    const rim = new THREE.DirectionalLight(0xff8aca, 0.7);
+    rim.position.set(2.5, 2.7, 2.5);
+    scene.add(rim);
+
+    const dressing = new THREE.Group();
+    dressing.name = 'OptionalPreviewDressing';
+    scene.add(dressing);
+    const ringMaterial = new THREE.MeshBasicMaterial({ color: 0x55caff, transparent: true, opacity: 0.68, side: THREE.DoubleSide });
+    for (const [radius, color, opacity, y] of [[0.63, 0x59d6ff, 0.58, 0.025], [0.78, 0xff6ec7, 0.42, 0.018], [0.94, 0x626dff, 0.22, 0.011]]) {
+      const geometry = new THREE.TorusGeometry(radius, 0.0025, 6, 180);
+      const material = ringMaterial.clone();
+      material.color.setHex(color);
+      material.opacity = opacity;
+      const ringMesh = new THREE.Mesh(geometry, material);
+      ringMesh.rotation.x = Math.PI / 2;
+      ringMesh.position.y = y;
+      dressing.add(ringMesh);
+    }
+    const platform = new THREE.Mesh(new THREE.CircleGeometry(0.95, 96), new THREE.MeshBasicMaterial({ color: 0x161926, transparent: true, opacity: 0.72 }));
+    platform.rotation.x = -Math.PI / 2;
+    platform.position.y = 0.006;
+    dressing.add(platform);
+
+    const loader = new GLTFLoader();
+    let model;
+    loader.load('./GuBot.glb', (gltf) => {
+      model = gltf.scene;
+      model.name = 'GuBotAsset';
+      scene.add(model);
+      const faceRoot = model.getObjectByName('FaceRoot');
+      const faceLibrary = gltf.scenes[1].getObjectByName('FaceShowcase');
+      faceRoot.add(faceLibrary);
+      const neutral = model.getObjectByName('FaceNeutral');
+      const showcase = model.getObjectByName('FaceShowcase');
+      if (neutral) neutral.visible = false;
+      if (showcase) showcase.visible = true;
+      assetStatus.textContent = 'GuBot.glb · loaded';
+      status.textContent = 'WebGL mesh rendered';
+      window.gubotReview = { THREE, scene, camera, controls, model, renderer, dressing };
+      window.dispatchEvent(new Event('gubot-ready'));
+    }, undefined, (error) => {
+      status.textContent = 'Could not load GLB';
+      status.classList.add('error');
+      assetStatus.textContent = 'Asset load failed';
+      console.error(error);
+    });
+
+    const views = {
+      front: [0, 0.64, 2.8],
+      threequarter: [1.1, 0.96, 2.55],
+      side: [2.8, 0.68, 0],
+      back: [0, 0.72, -2.8],
+    };
+    function setView(name) {
+      const [x, y, z] = views[name];
+      camera.position.set(x, y, z);
+      controls.target.set(0, 0.54, 0);
+      controls.update();
+      document.querySelectorAll('[data-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === name)));
+    }
+    document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => setView(button.dataset.view)));
+    document.querySelectorAll('[data-face]').forEach(button => button.addEventListener('click', () => {
+      if (!model) return;
+      for (const face of ['FaceNeutral', 'FaceShowcase']) {
+        const group = model.getObjectByName(face);
+        if (group) group.visible = face === button.dataset.face;
+      }
+      document.querySelectorAll('[data-face]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    }));
+    document.querySelector('#reset').addEventListener('click', () => setView('threequarter'));
+    document.querySelector('#zoom-in').addEventListener('click', () => { camera.position.sub(controls.target).multiplyScalar(0.88).add(controls.target); controls.update(); });
+    document.querySelector('#zoom-out').addEventListener('click', () => { camera.position.sub(controls.target).multiplyScalar(1.14).add(controls.target); controls.update(); });
+    window.setGubotCamera = setView;
+    document.querySelectorAll('[data-context]').forEach(button => button.addEventListener('click', () => {
+      const studio = button.dataset.context === 'studio';
+      scene.background = studio ? new THREE.Color('#e6e3de') : null;
+      dressing.visible = !studio;
+      key.color.set(studio ? '#ffffff' : '#ffe3ce');
+      fill.color.set(studio ? '#e9f1ff' : '#91d9ff');
+      rim.intensity = studio ? 0.25 : 0.7;
+      document.querySelectorAll('[data-context]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    }));
+
+    function resize() {
+      const width = stage.clientWidth;
+      const height = stage.clientHeight;
+      renderer.setSize(width, height, false);
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+    }
+    new ResizeObserver(resize).observe(stage);
+    resize();
+    const initialView = new URLSearchParams(location.search).get('view');
+    setView(views[initialView] ? initialView : 'threequarter');
+    const render = () => { controls.update(); renderer.render(scene, camera); };
+    renderer.setAnimationLoop(render);
+    document.addEventListener('visibilitychange', () => renderer.setAnimationLoop(document.hidden ? null : render));
+    window.addEventListener('pagehide', () => {
+      renderer.setAnimationLoop(null);
+      controls.dispose();
+      const geometries = new Set(), materials = new Set();
+      scene.traverse(node => {
+        if (node.geometry) geometries.add(node.geometry);
+        if (node.material) for (const material of Array.isArray(node.material) ? node.material : [node.material]) materials.add(material);
+      });
+      for (const geometry of geometries) geometry.dispose();
+      for (const material of materials) material.dispose();
+      environment.dispose();
+      ringMaterial.dispose();
+      renderer.dispose();
+    }, { once: true });
+  </script>
+</body>
+</html>
