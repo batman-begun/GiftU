@@ -1,0 +1,17 @@
+{
+  "name": "giftu-gubot-cp01",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": ".venv/bin/python build_gubot.py",
+    "standalone": "python3 make_standalone.py",
+    "validate": "node validate.mjs",
+    "capture": "node capture.mjs",
+    "preview": "python3 -m http.server 4174 --bind 127.0.0.1"
+  },
+  "devDependencies": {
+    "gltf-validator": "2.0.0-dev.3.10",
+    "playwright": "1.65.1"
+  }
+}

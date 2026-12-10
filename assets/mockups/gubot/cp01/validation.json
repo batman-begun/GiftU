@@ -1,0 +1,375 @@
+{
+  "asset": "GuBot.glb",
+  "sha256": "26629ca5859ab7f21e48a799b0dc6400e235949c7b7185c73449e6d18721f8da",
+  "fileSizeBytes": 463368,
+  "validatorVersion": "2.0.0-dev.3.10",
+  "validator": {
+    "numErrors": 0,
+    "numWarnings": 0,
+    "numInfos": 0,
+    "numHints": 0,
+    "messages": [],
+    "truncated": false
+  },
+  "importer": "Three.js 0.180.0 GLTFLoader",
+  "externalResources": 0,
+  "textures": 0,
+  "animations": 0,
+  "bounds": {
+    "min": [
+      -0.32461464505311777,
+      0,
+      -0.29927061373173053
+    ],
+    "max": [
+      0.35496148875599803,
+      1,
+      0.30002800880066033
+    ],
+    "size": [
+      0.6795761338091157,
+      1,
+      0.5992986225323909
+    ]
+  },
+  "defaultScene": {
+    "meshes": 12,
+    "vertices": 11210,
+    "triangles": 22284
+  },
+  "allScenes": {
+    "meshes": 19,
+    "vertices": 12386,
+    "triangles": 24608
+  },
+  "meshes": [
+    {
+      "name": "ConeMesh",
+      "material": "ConeWaffle",
+      "vertices": 530,
+      "triangles": 1056,
+      "components": 1,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "inconsistentEdges": 0,
+      "degenerateTriangles": 0,
+      "normalDisagreements": 0,
+      "signedVolume": 0.01962593221379569,
+      "normalLengthRange": [
+        0.9999999681474147,
+        1.000000030278299
+      ]
+    },
+    {
+      "name": "WaffleLattice",
+      "material": "WaffleRidge",
+      "vertices": 2304,
+      "triangles": 4512,
+      "components": 24,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "inconsistentEdges": 0,
+      "degenerateTriangles": 0,
+      "normalDisagreements": 0,
+      "signedVolume": 0.0008536228609862373,
+      "normalLengthRange": [
+        0.9999999590986849,
+        1.0000000402607467
+      ]
+    },
+    {
+      "name": "ConeRim",
+      "material": "ConeRim",
+      "vertices": 512,
+      "triangles": 1024,
+      "components": 1,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "inconsistentEdges": 0,
+      "degenerateTriangles": 0,
+      "normalDisagreements": 0,
+      "signedVolume": 0.0011268104570691026,
+      "normalLengthRange": [
+        0.9999999711578553,
+        1.0000000273147278
+      ]
+    },
+    {
+      "name": "ScoopMesh",
+      "material": "VanillaClay",
+      "vertices": 6286,
+      "triangles": 12568,
+      "components": 1,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "inconsistentEdges": 0,
+      "degenerateTriangles": 0,
+      "normalDisagreements": 0,
+      "signedVolume": 0.09494957449932671,
+      "normalLengthRange": [
+        0.9999999591883966,
+        1.0000000472053496
+      ]
+    },
+    {
+      "name": "NeutralEyeL",
+      "material": "Espresso",
+      "vertices": 222,
+      "triangles": 440,
+      "components": 1,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "inconsistentEdges": 0,
+      "degenerateTriangles": 0,
+      "normalDisagreements": 0,
+      "signedVolume": 0.0001915921180221307,
+      "normalLengthRange": [
+        0.9999999630681566,
+        1.0000000355632233
+      ]
+    },
+    {
+      "name": "NeutralEyeHighlightL",
+      "material": "EyeGlint",
+      "vertices": 222,
+      "triangles": 440,
+      "components": 1,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "inconsistentEdges": 0,
+      "degenerateTriangles": 0,
+      "normalDisagreements": 0,
+      "signedVolume": 0.000004069708762947741,
+      "normalLengthRange": [
+        0.9999999638923247,
+        1.000000034569545
+      ]
+    },
+    {
+      "name": "NeutralEyeR",
+      "material": "Espresso",
+      "vertices": 222,
+      "triangles": 440,
+      "components": 1,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "inconsistentEdges": 0,
+      "degenerateTriangles": 0,
+      "normalDisagreements": 0,
+      "signedVolume": 0.0001916800759212895,
+      "normalLengthRange": [
+        0.9999999709188718,
+        1.0000000389074544
+      ]
+    },
+    {
+      "name": "NeutralEyeHighlightR",
+      "material": "EyeGlint",
+      "vertices": 222,
+      "triangles": 440,
+      "components": 1,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "inconsistentEdges": 0,
+      "degenerateTriangles": 0,
+      "normalDisagreements": 0,
+      "signedVolume": 0.0000040704105505842795,
+      "normalLengthRange": [
+        0.9999999627655438,
+        1.0000000366118138
+      ]
+    },
+    {
+      "name": "NeutralBlushL",
+      "material": "Blush",
+      "vertices": 114,
+      "triangles": 224,
+      "components": 1,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "inconsistentEdges": 0,
+      "degenerateTriangles": 0,
+      "normalDisagreements": 0,
+      "signedVolume": 0.000007609812877298088,
+      "normalLengthRange": [
+        0.9999999637116546,
+        1.000000033494285
+      ]
+    },
+    {
+      "name": "NeutralBlushR",
+      "material": "Blush",
+      "vertices": 114,
+      "triangles": 224,
+      "components": 1,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "inconsistentEdges": 0,
+      "degenerateTriangles": 0,
+      "normalDisagreements": 0,
+      "signedVolume": 0.0000048780852694979094,
+      "normalLengthRange": [
+        0.9999999635520558,
+        1.0000000331355032
+      ]
+    },
+    {
+      "name": "MouthNeutral",
+      "material": "Espresso",
+      "vertices": 200,
+      "triangles": 396,
+      "components": 1,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "inconsistentEdges": 0,
+      "degenerateTriangles": 0,
+      "normalDisagreements": 0,
+      "signedVolume": 0.000008786314807207809,
+      "normalLengthRange": [
+        0.9999999675749568,
+        1.000000041220887
+      ]
+    },
+    {
+      "name": "Drop",
+      "material": "VanillaClay",
+      "vertices": 262,
+      "triangles": 520,
+      "components": 1,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "inconsistentEdges": 0,
+      "degenerateTriangles": 0,
+      "normalDisagreements": 0,
+      "signedVolume": 0.000028600663624915112,
+      "normalLengthRange": [
+        0.9999999625718695,
+        1.000000035667902
+      ]
+    },
+    {
+      "name": "ShowcaseEyeL",
+      "material": "Espresso",
+      "vertices": 222,
+      "triangles": 440,
+      "components": 1,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "inconsistentEdges": 0,
+      "degenerateTriangles": 0,
+      "normalDisagreements": 0,
+      "signedVolume": 0.00012263100495805572,
+      "normalLengthRange": [
+        0.9999999591854993,
+        1.0000000388727146
+      ]
+    },
+    {
+      "name": "ShowcaseEyeHighlightL",
+      "material": "EyeGlint",
+      "vertices": 222,
+      "triangles": 440,
+      "components": 1,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "inconsistentEdges": 0,
+      "degenerateTriangles": 0,
+      "normalDisagreements": 0,
+      "signedVolume": 0.000004069881126956995,
+      "normalLengthRange": [
+        0.9999999582654864,
+        1.0000000308634767
+      ]
+    },
+    {
+      "name": "ShowcaseWinkR",
+      "material": "Espresso",
+      "vertices": 200,
+      "triangles": 396,
+      "components": 1,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "inconsistentEdges": 0,
+      "degenerateTriangles": 0,
+      "normalDisagreements": 0,
+      "signedVolume": 0.000032804948289284065,
+      "normalLengthRange": [
+        0.9999999572452092,
+        1.0000000384449292
+      ]
+    },
+    {
+      "name": "ShowcaseBlushL",
+      "material": "Blush",
+      "vertices": 114,
+      "triangles": 224,
+      "components": 1,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "inconsistentEdges": 0,
+      "degenerateTriangles": 0,
+      "normalDisagreements": 0,
+      "signedVolume": 0.000007609812877298088,
+      "normalLengthRange": [
+        0.9999999637116546,
+        1.000000033494285
+      ]
+    },
+    {
+      "name": "ShowcaseBlushR",
+      "material": "Blush",
+      "vertices": 114,
+      "triangles": 224,
+      "components": 1,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "inconsistentEdges": 0,
+      "degenerateTriangles": 0,
+      "normalDisagreements": 0,
+      "signedVolume": 0.0000048780852694979094,
+      "normalLengthRange": [
+        0.9999999635520558,
+        1.0000000331355032
+      ]
+    },
+    {
+      "name": "MouthSmirk",
+      "material": "Espresso",
+      "vertices": 200,
+      "triangles": 396,
+      "components": 1,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "inconsistentEdges": 0,
+      "degenerateTriangles": 0,
+      "normalDisagreements": 0,
+      "signedVolume": 0.000018005343854510405,
+      "normalLengthRange": [
+        0.9999999656150158,
+        1.0000000385562007
+      ]
+    },
+    {
+      "name": "ShowcaseLidL",
+      "material": "Espresso",
+      "vertices": 104,
+      "triangles": 204,
+      "components": 1,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "inconsistentEdges": 0,
+      "degenerateTriangles": 0,
+      "normalDisagreements": 0,
+      "signedVolume": 0.000015722811264630777,
+      "normalLengthRange": [
+        0.9999999594448848,
+        1.0000000380916874
+      ]
+    }
+  ],
+  "limits": [
+    "No triangle-triangle self-intersection proof; visual rotation inspection supplements manifold checks.",
+    "Intentional cross-primitive overlaps: waffle lattice crossings, rim/scoop/cone contact and face/body contact.",
+    "Face anchors are static surface projections. Dynamic deformation binding, morphs and animation remain CP02–03."
+  ]
+}
